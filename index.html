@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michael Phiri | Web Developer</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS (compiled from scss/style.scss) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">My Profile· 2026</p>
+    <h1 class="hero-name">Michael<br><span>Phiri</span></h1>
+    <p class="hero-tagline">Web Developer &nbsp;·&nbsp; Lifelong Learner &nbsp;·&nbsp; Innovator</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn-gold">
+        <i class="bi bi-person-lines-fill"></i> View My Profile
+      </a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <i class="bi bi-chevron-down"></i>
+  </div>
+</header>
+
+<div class="section-divider"></div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container">
+
+    <div class="reveal">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-heading">About Me</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Introduction -->
+      <div class="col-md-6 reveal">
+        <div class="glass-card text-center">
+          <div class="card-icon mx-auto"><i class="bi bi-person-circle"></i></div>
+          <div class="profile-wrap mx-auto">
+            <img src="assets/me.jpg" alt="Michael Phiri"
+              onerror="this.src='https://ui-avatars.com/api/?name=Michael+Phiri&background=1a1a2e&color=e8c547&size=130'">
+          </div>
+          <h3 class="card-title">Introduction</h3>
+          <p>
+            Hi! I'm <strong style="color:#fff">Michael Phiri</strong> from
+            <mark style="background:rgba(232,197,71,.15);color:#e8c547;border-radius:4px;padding:0 4px">Bindura, Zimbabwe</mark>.
+            I enjoy web development, levelling up my skills daily, and crafting professional web applications.
+          </p>
+          <p style="font-size:.78rem;color:#7a7a96;margin-top:.5rem">
+            <i class="bi bi-clock me-1"></i>
+            Profile created <time datetime="2025-12-04">December 2025</time>
+          </p>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="col-md-6 reveal" style="transition-delay:.1s">
+        <div class="glass-card">
+          <div class="card-icon"><i class="bi bi-lightning-fill"></i></div>
+          <h3 class="card-title">Skills</h3>
+
+          <p style="font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#7a7a96;margin-bottom:.5rem">Technologies</p>
+          <div class="mb-3">
+            <div class="skill-item"><span class="skill-dot"></span> HTML &amp; Semantic HTML</div>
+            <div class="skill-item"><span class="skill-dot"></span> CSS &amp; SASS</div>
+            <div class="skill-item"><span class="skill-dot"></span> JavaScript &amp; Bootstrap</div>
+          </div>
+
+          
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="col-md-6 reveal" style="transition-delay:.2s">
+        <div class="glass-card">
+          <div class="card-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <h3 class="card-title">Education</h3>
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Course</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2024</td>
+                <td>HTML Basics</td>
+                <td>
+                  <span class="status-badge--done">
+                    <i class="bi bi-check-circle-fill"></i> Completed
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>2025</td>
+                <td>Web Development</td>
+                <td>
+                  <span class="status-badge--progress">
+                    <i class="bi bi-hourglass-split"></i> In Progress
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div class="col-md-6 reveal" style="transition-delay:.3s">
+        <div class="glass-card">
+          <div class="card-icon"><i class="bi bi-play-circle-fill"></i></div>
+          <h3 class="card-title">Media</h3>
+          <p class="media-label">Introduction Video</p>
+          <video controls>
+            <source src="assets/intro.mp4" type="video/mp4">
+          </video>
+          <p class="media-label">Favourite Audio</p>
+          <audio controls>
+            <source src="assets/audio.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+
+    <div class="reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-heading">Contact Me</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Form -->
+      <div class="col-md-6 reveal">
+        <div class="glass-card">
+          <div class="card-icon"><i class="bi bi-envelope-fill"></i></div>
+          <h3 class="card-title">Send a Message</h3>
+          <form onsubmit="return false">
+            <input type="text" class="form-control-custom" placeholder="Your Name">
+            <input type="email" class="form-control-custom" placeholder="Your Email">
+            <textarea class="form-control-custom" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn-gold w-100">
+              <i class="bi bi-send-fill"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Extra Info -->
+      <div class="col-md-6 reveal d-flex flex-column gap-4" style="transition-delay:.15s">
+
+        <div class="glass-card">
+          <div class="card-icon"><i class="bi bi-info-circle-fill"></i></div>
+          <h3 class="card-title">Direct Contact</h3>
+          <div class="contact-detail">
+            <i class="bi bi-envelope-at-fill"></i>
+            <span>Email: <a href="mailto:michael@gmail.com">michael@gmail.com</a></span>
+          </div>
+          <div class="contact-detail">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Bindura, Zimbabwe</span>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div class="quote-mark">"</div>
+          <p class="quote-text">
+            I believe in hard work &amp; consistency. Success comes from learning daily and never giving up.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p>&copy; 2026 <span>Michael Phiri</span> &nbsp;·&nbsp; Web Developer</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

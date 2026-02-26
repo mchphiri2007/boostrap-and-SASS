@@ -1,0 +1,541 @@
+
+$clr-bg:        #0a0a0f;
+$clr-surface:   #111118;
+$clr-card:      #16161f;
+$clr-border:    rgba(255, 255, 255, 0.07);
+$clr-accent:    #e8c547;
+$clr-accent2:   #f07b3f;
+$clr-text:      #d4d4e0;
+$clr-muted:     #7a7a96;
+$clr-heading:   #ffffff;
+$clr-green:     #10b981;
+
+$ff-display:    'Playfair Display', serif;
+$ff-body:       'DM Sans', sans-serif;
+
+$radius:        16px;
+$radius-sm:     10px;
+$radius-pill:   50px;
+$transition:    0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+$spacing-xs:    0.5rem;
+$spacing-sm:    1rem;
+$spacing-md:    1.5rem;
+$spacing-lg:    2rem;
+$spacing-xl:    3rem;
+$spacing-2xl:   6rem;
+
+// ---- 2. Mixins ----
+@mixin flex-center($direction: row) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: $direction;
+}
+
+@mixin card-icon($size: 44px) {
+  width: $size;
+  height: $size;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba($clr-accent, 0.15),
+    rgba($clr-accent2, 0.1)
+  );
+  @include flex-center;
+  font-size: 1.2rem;
+  color: $clr-accent;
+  margin-bottom: $spacing-md;
+}
+
+@mixin heading-style {
+  font-family: $ff-display;
+  font-weight: 700;
+  color: $clr-heading;
+}
+
+@mixin body-text {
+  font-family: $ff-body;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: $clr-text;
+}
+
+@mixin label-style {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: $clr-accent;
+  font-weight: 500;
+}
+
+@mixin glass-card {
+  background: $clr-card;
+  border: 1px solid $clr-border;
+  border-radius: $radius;
+  padding: $spacing-lg;
+  transition: $transition;
+  height: 100%;
+
+  &:hover {
+    border-color: rgba($clr-accent, 0.25);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@mixin status-badge($bg, $clr, $border) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-weight: 500;
+  background: $bg;
+  color: $clr;
+  border: 1px solid $border;
+}
+
+// ---- 3. Base ----
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: $clr-bg;
+  color: $clr-text;
+  font-family: $ff-body;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+}
+
+// ---- 4. Typography ----
+h1, h2, h3 {
+  @include heading-style;
+}
+
+p {
+  @include body-text;
+}
+
+a {
+  color: $clr-text;
+  text-decoration: none;
+  transition: color $transition;
+
+  &:hover {
+    color: $clr-accent;
+  }
+}
+
+// ---- 5. Animations ----
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+// ---- 6. Utilities ----
+.section-label {
+  @include label-style;
+  margin-bottom: $spacing-xs;
+}
+
+.section-heading {
+  @include heading-style;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: $spacing-xl;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $clr-border, transparent);
+  margin: 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---- 7. Buttons ----
+.btn-gold {
+  background: linear-gradient(135deg, $clr-accent, $clr-accent2);
+  border: none;
+  color: $clr-bg;
+  font-weight: 500;
+  font-family: $ff-body;
+  padding: 0.75rem 2rem;
+  border-radius: $radius-pill;
+  transition: $transition;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba($clr-accent, 0.3);
+    color: $clr-bg;
+  }
+
+  &.w-100 {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+// ---- 8. Hero ----
+.hero {
+  position: relative;
+  min-height: 100vh;
+  @include flex-center(column);
+  overflow: hidden;
+  padding: $spacing-2xl $spacing-sm;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba($clr-accent, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba($clr-accent2, 0.12) 0%, transparent 55%),
+      $clr-bg;
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  @include label-style;
+  margin-bottom: 1.25rem;
+  animation: fadeUp 0.8s both;
+}
+
+.hero-name {
+  font-family: $ff-display;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 900;
+  line-height: 1.0;
+  color: $clr-heading;
+  animation: fadeUp 0.9s 0.1s both;
+
+  span {
+    -webkit-text-stroke: 1.5px $clr-accent;
+    color: transparent;
+  }
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: $clr-muted;
+  margin-top: 1.25rem;
+  animation: fadeUp 1s 0.2s both;
+}
+
+.hero-cta {
+  margin-top: 2.5rem;
+  animation: fadeUp 1s 0.35s both;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  @include flex-center(column);
+  gap: $spacing-xs;
+  color: $clr-muted;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  animation: fadeIn 1.2s 0.8s both;
+
+  i {
+    animation: bounce 2s infinite;
+  }
+}
+
+// ---- 9. Cards ----
+.glass-card {
+  @include glass-card;
+}
+
+.card-icon {
+  @include card-icon;
+}
+
+.card-title {
+  @include heading-style;
+  font-size: 1.4rem;
+  margin-bottom: $spacing-sm;
+}
+
+// ---- 10. Profile ----
+.profile-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: $spacing-md;
+
+  img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid $clr-accent;
+    display: block;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba($clr-accent, 0.3);
+  }
+}
+
+// ---- 11. Skills ----
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid $clr-border;
+  font-size: 0.9rem;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.skill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $clr-accent;
+  flex-shrink: 0;
+}
+
+.skill-num {
+  font-family: $ff-display;
+  font-size: 0.75rem;
+  color: $clr-accent;
+  width: 1.2rem;
+  flex-shrink: 0;
+}
+
+// ---- 12. Table ----
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+
+  thead th {
+    padding: 0.65rem 1rem;
+    background: rgba($clr-accent, 0.08);
+    color: $clr-accent;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid $clr-border;
+    text-align: left;
+  }
+
+  tbody td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid $clr-border;
+    color: $clr-text;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.status-badge {
+  &--done {
+    @include status-badge(
+      rgba($clr-green, 0.12),
+      $clr-green,
+      rgba($clr-green, 0.2)
+    );
+  }
+
+  &--progress {
+    @include status-badge(
+      rgba($clr-accent, 0.1),
+      $clr-accent,
+      rgba($clr-accent, 0.2)
+    );
+  }
+}
+
+// ---- 13. Media ----
+.media-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $clr-muted;
+  margin-bottom: 0.6rem;
+}
+
+video,
+audio {
+  width: 100%;
+  border-radius: $radius-sm;
+  outline: none;
+}
+
+video {
+  max-height: 180px;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+
+audio {
+  accent-color: $clr-accent;
+}
+
+// ---- 14. Contact Form ----
+.form-control-custom {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $clr-border;
+  border-radius: $radius-sm;
+  color: $clr-text;
+  font-family: $ff-body;
+  padding: 0.7rem 1rem;
+  width: 100%;
+  transition: $transition;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+
+  &:focus {
+    outline: none;
+    border-color: rgba($clr-accent, 0.5);
+    background: rgba($clr-accent, 0.04);
+    box-shadow: 0 0 0 3px rgba($clr-accent, 0.08);
+    color: $clr-heading;
+  }
+
+  &::placeholder {
+    color: $clr-muted;
+  }
+}
+
+textarea.form-control-custom {
+  resize: vertical;
+  min-height: 110px;
+}
+
+// ---- 15. Contact Details ----
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+
+  i {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-sm;
+    background: rgba($clr-accent, 0.1);
+    color: $clr-accent;
+    @include flex-center;
+    flex-shrink: 0;
+  }
+}
+
+// ---- 16. Quote Card ----
+.quote-card {
+  background: linear-gradient(
+    135deg,
+    rgba($clr-accent, 0.08),
+    rgba($clr-accent2, 0.05)
+  );
+  border: 1px solid rgba($clr-accent, 0.15);
+  border-radius: $radius;
+  padding: $spacing-lg;
+  position: relative;
+}
+
+.quote-mark {
+  font-family: $ff-display;
+  font-size: 5rem;
+  line-height: 1;
+  color: rgba($clr-accent, 0.2);
+  position: absolute;
+  top: 0.5rem;
+  left: 1.25rem;
+}
+
+.quote-text {
+  font-family: $ff-display;
+  font-size: 1.15rem;
+  color: $clr-heading;
+  line-height: 1.6;
+  padding-top: 2rem;
+  font-style: italic;
+}
+
+// ---- 17. Footer ----
+footer {
+  background: $clr-surface;
+  border-top: 1px solid $clr-border;
+  padding: 2.5rem $spacing-sm;
+  text-align: center;
+
+  p {
+    color: $clr-muted;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  span {
+    color: $clr-accent;
+  }
+}
+
+// ---- 18. Sections ----
+section {
+  padding: $spacing-2xl 0;
+}
